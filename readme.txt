@@ -1,10 +1,12 @@
 === Rename wp-admin login ===
-Tags:              rename wp-admin login, change wp-login, wp-admin, login, custom login url
+Tags:              change wp-login, wp-admin, login, custom login url, hide login
 Contributors:      nunosarmento
 Requires at least: 5.0
-Tested up to:      7.1
-Stable tag:        1.0.0
-License:           GPL-2.0+
+Tested up to:      7.2
+Requires PHP:      5.6
+Stable tag:        1.1.0
+License:           GPLv2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
 Rename wp-admin login* is a plugin that allows us to rename wp-admin login URL to anything you want
 
@@ -49,6 +51,12 @@ Did you forgot the login URL? Or for any other reason you can't login on the web
 Path for the plugin folder:
 /wp-content/plugins/rename-wp-admin-login
 
+= Can my theme or another plugin still show the login address? =
+Yes, if it prints a login link on a public page, for example a "Log in" menu item, the Meta widget or "You must be logged in to post a comment". Remove those links if you want to keep the address private.
+
+= Do password-protected posts work? =
+Yes. Since version 1.1.0 their form no longer contains the login address. If your site uses a page cache, clear it after updating.
+
 = Does it work on WordPress Multisite with Subdomains? =
 Yes, it does work. You should setup the login URL in each website (Settings-->Permalinks)
 
@@ -64,5 +72,18 @@ No, BuddyPress has their own wp-admin redirect functions.
 
 == Changelog ==
 
+= 1.1.0 =
+* Security: signed-out requests to some dashboard files, such as customize.php, no longer redirect to the custom login address.
+* Security: the form of password-protected posts no longer contains the custom login address.
+* Fixed: the Settings link, the activation step and the network default on multisite now work.
+* Fixed: deleting the plugin now removes all its settings.
+* All output is escaped and the settings are checked more strictly.
+* New logo.
+
 = 1.0.0 =
 * Initial version.
+
+== Upgrade Notice ==
+
+= 1.1.0 =
+Security update: your custom login address could be discovered. Update, clear your page cache and then choose a new login address in Settings > Permalinks.
